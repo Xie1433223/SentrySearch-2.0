@@ -1,0 +1,26 @@
+# Bundled local models
+
+This Intel Mac Pro TestKit includes the current local runtime models:
+
+```text
+models/
+  llamacpp/gemma4-31b/
+    gemma-4-31B-it-Q4_K_M.gguf
+    mmproj-F16.gguf
+  embedder/bge-m3/
+```
+
+Approximate sizes:
+
+- Gemma 4 31B GGUF: 17 GB
+- mmproj-F16: 1.1 GB
+- BGE-M3 cache: included under `embedder/bge-m3`
+
+The installer links this directory into `work/models`, which lets the modified source auto-detect:
+
+```text
+work/models/llamacpp/gemma4-31b/gemma-4-31B-it-Q4_K_M.gguf
+work/models/llamacpp/gemma4-31b/mmproj-F16.gguf
+```
+
+Intel CPU mode is expected to be slow with the 31B model. Use `cpu-fast` for first-run validation.

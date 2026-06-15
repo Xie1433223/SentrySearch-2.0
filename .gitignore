@@ -1,0 +1,22 @@
+# Model weights — 22G, kept on backup drive only
+# (not on GitHub; see models/MODELS_INCLUDED.txt for what would be there)
+models/embedder/
+models/llamacpp/
+
+# Build artifacts and extracted source tree
+work/
+
+# macOS metadata
+.DS_Store
+
+# Python build artifacts
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# Editor / OS junk
+.vscode/
+.idea/
+Thumbs.db
