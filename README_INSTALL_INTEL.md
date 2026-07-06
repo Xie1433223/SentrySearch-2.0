@@ -20,58 +20,8 @@
 
 - Intel Mac Pro，`uname -m` 应输出 `x86_64`
 - Homebrew
-- 网络可访问 Python/uv/PyPI
+- 网络可访问 Python/uv/PyPI；本包已内置当前本地模型，通常不需要再从 HuggingFace 下载模型
 - 足够磁盘空间，建议 80GB+
-
-## ⚠️ 如果你从 GitHub clone 这个仓库——先把 22 GB 模型放回去
-
-**本仓库的 `models/` 只保留 `MODELS_INCLUDED.txt` 一份清单文档，22 GB 权重（`embedder/`、`llamacpp/gemma4-31b/`）被 `.gitignore` 排除，GitHub 100 MB 单文件硬限制推不上去。** 详见 [`MODELS.md`](MODELS.md)。
-
-不先把模型放回去就直接跑 `install_on_intel.sh`，脚本里的软链步骤会指向空目录，Gemma 4 启动必失败。
-
-### 方案 A：你有原始安装包或备份盘
-
-最直接——把 `models/` 整个目录复制或软链到当前仓库根目录：
-
-```bash
-# 复制（占 22 GB 空间）
-cp -R /Volumes/macpro-backup/SentrySearch-Backup/models ./
-
-# 或软链（不占空间，备份盘需保持挂载）
-ln -s /Volumes/macpro-backup/SentrySearch-Backup/models models
-```
-
-确认能看见 `models/llamacpp/gemma4-31b/gemma-4-31B-it-Q4_K_M.gguf` + `mmproj-F16.gguf` 和 `models/embedder/bge-m3/`。
-
-### 方案 B：你自己从 HuggingFace 下过
-
-保持原仓库目录布局（`models/llamacpp/gemma4-31b/` 和 `models/embedder/bge-m3/`），把文件填进去即可；或者直接用环境变量把 SentrySearch 指向你自己的 GGUF 目录，跳过软链：
-
-```bash
-export SENTRYSEARCH_GGUF_DIR=/path/to/your/gemma4-31b
-./scripts/install_on_intel.sh
-```
-
-`SENTRYSEARCH_GGUF_DIR` 在 `vision_utils._build_gguf_candidates` 里优先级最高，会覆盖软链 fallback。
-
-### 方案 C：从 GitHub Releases 下载预打包的 `models.tar`
-
-如果 release 页面挂了 `models.tar.xx`，下载后：
-
-```bash
-tar xf models.tar -C .
-ls models/llamacpp/gemma4-31b/  # 确认有 .gguf 文件
-```
-
-### 验证模型就位
-
-```bash
-ls models/llamacpp/gemma4-31b/gemma-4-31B-it-Q4_K_M.gguf
-ls models/llamacpp/gemma4-31b/mmproj-F16.gguf
-ls models/embedder/bge-m3/ | head
-```
-
-三个命令都列出文件就 OK。**任何一条 missing 就先别跑 install 脚本。**
 
 ## 快速安装
 

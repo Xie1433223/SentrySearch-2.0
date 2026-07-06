@@ -28,51 +28,10 @@ if [[ ! -d "${PROJECT_DIR}" ]]; then
 fi
 
 MODEL_SOURCE=""
-# A bundle is "real" only if the actual Gemma 4 GGUF + mmproj files are
-# present. A bare `models/llamacpp/` directory (e.g. a GitHub clone where
-# the 22 GB weights are .gitignore'd) does NOT count.
-if [[ -f "${PACKAGE_DIR}/models/llamacpp/gemma4-31b/gemma-4-31B-it-Q4_K_M.gguf" ]] \
-   && [[ -f "${PACKAGE_DIR}/models/llamacpp/gemma4-31b/mmproj-F16.gguf" ]]; then
+if [[ -d "${PACKAGE_DIR}/models/llamacpp" ]]; then
   MODEL_SOURCE="${PACKAGE_DIR}/models"
-elif [[ -f "${PACKAGE_DIR}/../../models/llamacpp/gemma4-31b/gemma-4-31B-it-Q4_K_M.gguf" ]] \
-     && [[ -f "${PACKAGE_DIR}/../../models/llamacpp/gemma4-31b/mmproj-F16.gguf" ]]; then
+elif [[ -d "${PACKAGE_DIR}/../../models/llamacpp" ]]; then
   MODEL_SOURCE="$(cd "${PACKAGE_DIR}/../.." && pwd)/models"
-fi
-
-# If we found no bundled weights AND the user hasn't pointed
-# SentrySearch at a custom GGUF location, abort with a clear pointer
-# to the README. The most common cause is a fresh GitHub clone — the
-# 22 GB weights are .gitignore'd, so the repo only ships the manifest.
-# Fail fast here so we don't waste minutes installing Homebrew deps,
-# llama.cpp, and uv before the real failure (Gemma 4 load error) hits.
-if [[ -z "${MODEL_SOURCE}" && -z "${SENTRYSEARCH_GGUF_DIR:-}" ]]; then
-  cat >&2 <<EOF
-ERROR: No model weights found in this clone.
-
-This repository's models/ directory contains only MODELS_INCLUDED.txt.
-The 22 GB of Gemma 4 31B GGUF + BGE-M3 embedder weights are
-.gitignore'd because GitHub caps single files at 100 MB, so a fresh
-clone from GitHub has no usable models until you restore them.
-
-Pick one self-config path (full steps in README_INSTALL_INTEL.md):
-
-  A. Copy or symlink models/ from your backup drive (or original kit):
-       ln -s /Volumes/macpro-backup/SentrySearch-Backup/models models
-
-  B. Point SentrySearch at your own GGUF download via env var
-     (highest priority in vision_utils._build_gguf_candidates):
-       export SENTRYSEARCH_GGUF_DIR=/path/to/your/gemma4-31b
-
-  C. Download a prebuilt models.tar from the GitHub Releases page
-     and untar it into the repo root.
-
-For details, see:
-  - README_INSTALL_INTEL.md, section "⚠️ 如果你从 GitHub clone..."
-  - MODELS.md
-
-Aborting before any brew / llama.cpp / uv install to avoid wasting time.
-EOF
-  exit 1
 fi
 
 # Link the bundled models into every place the source tree and the built
@@ -81,8 +40,6 @@ fi
 #   work/project/models      — vision_utils.PROJECT_ROOT (parents[2]) for `uv run sentrysearch ...`
 #   ~/.cache/llama.cpp/...   — vision_utils fallback for the PyInstaller .app
 # Existing real dirs/files at those targets are preserved (no clobber).
-# Skipped entirely if MODEL_SOURCE is empty and SENTRYSEARCH_GGUF_DIR is
-# set — the user is providing their own path.
 ensure_model_link() {
   local link_path="$1" source_path="$2"
   if [[ -z "${MODEL_SOURCE}" || ! -d "${source_path}" ]]; then
@@ -106,8 +63,8 @@ if [[ -n "${MODEL_SOURCE}" ]]; then
   echo "Linked models: ${WORK_DIR}/models -> ${MODEL_SOURCE}"
   echo "Linked dev path: ${PROJECT_DIR}/models -> ${MODEL_SOURCE}"
   echo "Linked app cache: ${HOME}/.cache/llama.cpp/gemma4-31b -> ${MODEL_SOURCE}/llamacpp/gemma4-31b"
-elif [[ -n "${SENTRYSEARCH_GGUF_DIR:-}" ]]; then
-  echo "No bundled models; using SENTRYSEARCH_GGUF_DIR=${SENTRYSEARCH_GGUF_DIR} (env override)."
+else
+  echo "WARNING: no bundled/repo-local models found. Configure GGUF/mmproj paths in the GUI Settings tab." >&2
 fi
 
 if ! command -v brew >/dev/null 2>&1; then
