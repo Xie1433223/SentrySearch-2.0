@@ -1,0 +1,50 @@
+Copyright (c) 2026 Xie1433223. 保留所有权利 (All Rights Reserved).
+
+本仓库("SentrySearch-2.0",含其源代码、构建脚本、文档及打包产物,
+以下统称"本项目")为专有项目。本项目公开仅出于阅读、审查,
+以及通过本仓库的 GitHub Releases 下载分发之用途。
+
+"保留所有权利"不构成任何明示或暗示的许可授予。除适用法律强制规定外,
+未经版权人事先书面许可,你不得就本项目:
+
+  - 复制、修改、合并、翻译或创建派生作品(含商业目的);
+  - 再分发、再许可、出租、出售或以其他方式转让;
+  - 用于训练机器学习模型;
+  - 移除、遮挡或篡改本许可、版权或署名声明。
+
+----------------------------------------------------------------------
+ENGLISH SUMMARY
+----------------------------------------------------------------------
+
+Copyright (c) 2026 Xie1433223. All Rights Reserved.
+
+This repository ("SentrySearch-2.0", including its source code, build
+scripts, documentation, and packaged artifacts, the "Project") is
+proprietary. It is published solely for reading, review, and download
+and distribution via this repository's GitHub Releases.
+
+"All Rights Reserved" grants no license, express or implied. Except as
+mandatorily required by applicable law, without the prior written
+permission of the copyright holder you may NOT:
+
+  - copy, modify, merge, translate, or create derivative works
+    (including for commercial purposes);
+  - redistribute, re-license, rent, sell, or otherwise transfer;
+  - use the Project to train machine-learning models;
+  - remove, obscure, or alter this license, copyright, or attribution
+    notices.
+
+----------------------------------------------------------------------
+THIRD-PARTY COMPONENTS
+----------------------------------------------------------------------
+
+The Project depends on third-party components that retain their own
+licenses. "All Rights Reserved" above applies only to the Project's
+own code and documentation, and does not extend to these components:
+
+  - PySide6 / Qt  — LGPL / GPL / Qt triple license (The Qt Company)
+  - llama.cpp     — MIT License
+  - Gemma weights — Gemma Terms of Use (Google)
+  - BGE-M3        — MIT License (BAAI)
+
+For component-specific terms, consult each upstream project.
