@@ -11,6 +11,17 @@
 
 ---
 
+## 源码包 2026-07-20(删 local 后端版 · 当前最新源码)
+
+- 重新打包 `source/sentrysearch-project.tar.gz`,对齐本地 6/24 源码快照(此前 tar.gz 滞留在 6/1)
+- 移除 local Qwen3-VL 后端(`sentrysearch/local_embedder.py` 与 `tests/test_local_embedder.py`),分析/表格统一走 llamacpp 或 minimax 后端
+- 新增 `sentrysearch/model_utils.py`、`tests/test_excel_writer.py`;`excel_writer.py` / `output_spec.py` / `gui/settings_tab.py` / `cli.py` 等同步调整
+- 清理打包杂质:去掉 24 MB 的 `match_1_00m00s-00m05s.mp4` 样本视频及 `.coverage` / `.DS_Store` / `*.pyc` / 空 `mmproj/.cache/` 目录树,体积 24 MB → 523 KB
+- SHA256: `3ed161ecfc03af0e119be638ac6d180ee530218ebb869f7045cd18b0deb206c3`
+- 与上方 Release `SentrySearch.app.zip`(2026-07-03)的关系:本源码包已删 local 后端,但 app 仍由旧源码构建;待 Intel Mac Pro 上重 build 后再发新 Release 对齐
+
+---
+
 ## TestKit 2026-06-01(历史)
 
 Package date: 2026-06-01
